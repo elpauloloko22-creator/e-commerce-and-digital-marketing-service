@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Paulo Lab — E-Commerce & Digital Marketing</title>
+<style>
+  :root{
+    --deep-purple:#2b1e3e;
+    --cosmic-blue:#4a4e8f;
+    --lavender:#a490c2;
+    --silver:#e6e6fa;
+    --orange:#ff7a3d;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;}
+  body{
+    font-family:'Segoe UI',Helvetica,Arial,sans-serif;
+    background:radial-gradient(circle at 20% 10%, #3a2a55 0%, var(--deep-purple) 45%, #17101f 100%);
+    color:var(--silver);
+    overflow-x:hidden;
+  }
+  .stars{
+    position:fixed; inset:0; pointer-events:none; z-index:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20px 30px, var(--silver), transparent),
+      radial-gradient(1.5px 1.5px at 120px 90px, var(--silver), transparent),
+      radial-gradient(1px 1px at 200px 60px, var(--lavender), transparent),
+      radial-gradient(1.5px 1.5px at 300px 150px, var(--silver), transparent),
+      radial-gradient(1px 1px at 400px 40px, var(--lavender), transparent),
+      radial-gradient(1.5px 1.5px at 480px 200px, var(--silver), transparent),
+      radial-gradient(1px 1px at 90px 220px, var(--silver), transparent),
+      radial-gradient(1.5px 1.5px at 550px 80px, var(--lavender), transparent);
+    background-repeat:repeat;
+    background-size:600px 300px;
+    opacity:.6;
+  }
+  .wrap{max-width:960px;margin:0 auto;padding:64px 32px 100px;position:relative;z-index:1;}
+
+  /* HERO */
+  .hero{text-align:center;padding:40px 0 60px;}
+  .kicker{
+    display:inline-block;
+    letter-spacing:3px;
+    font-size:12px;
+    text-transform:uppercase;
+    color:var(--lavender);
+    border:1px solid var(--lavender);
+    padding:6px 16px;
+    border-radius:999px;
+    margin-bottom:28px;
+  }
+  h1{
+    font-size:52px;
+    line-height:1.1;
+    font-weight:800;
+    background:linear-gradient(120deg, var(--silver), var(--lavender) 60%, var(--orange));
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    margin-bottom:22px;
+  }
+  .sub{
+    font-size:19px;
+    color:var(--silver);
+    opacity:.85;
+    max-width:620px;
+    margin:0 auto 36px;
+    line-height:1.6;
+  }
+  .cta-row{display:flex; justify-content:center; gap:16px; flex-wrap:wrap;}
+  .btn-primary{
+    background:linear-gradient(120deg, var(--orange), #ff9a5c);
+    color:var(--deep-purple);
+    font-weight:700;
+    padding:16px 34px;
+    border-radius:10px;
+    text-decoration:none;
+    box-shadow:0 8px 30px rgba(255,122,61,.35);
+    transition:transform .2s ease;
+  }
+  .btn-secondary{
+    border:1px solid var(--lavender);
+    color:var(--silver);
+    padding:16px 34px;
+    border-radius:10px;
+    text-decoration:none;
+    font-weight:600;
+    opacity:.9;
+  }
+
+  /* SECTION HEADERS */
+  .section{margin-top:90px;}
+  .eyebrow{
+    color:var(--orange);
+    letter-spacing:2px;
+    font-size:13px;
+    text-transform:uppercase;
+    font-weight:700;
+    margin-bottom:12px;
+  }
+  h2{
+    font-size:34px;
+    font-weight:800;
+    color:var(--silver);
+    margin-bottom:16px;
+  }
+  .lede{font-size:17px; color:var(--lavender); max-width:640px; line-height:1.6; margin-bottom:44px;}
+
+  /* PROBLEM / AGITATE */
+  .pain-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:18px;
+  }
+  .pain-card{
+    background:rgba(74,78,143,.18);
+    border:1px solid rgba(164,144,194,.3);
+    border-radius:14px;
+    padding:22px 24px;
+  }
+  .pain-card .tag{color:var(--orange); font-weight:700; font-size:14px; margin-bottom:6px; display:block;}
+  .pain-card p{font-size:15px; color:var(--silver); opacity:.85; line-height:1.5;}
+
+  /* SERVICES */
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:16px;
+  }
+  .service-card{
+    background:linear-gradient(160deg, rgba(164,144,194,.14), rgba(43,30,62,.4));
+    border:1px solid rgba(164,144,194,.25);
+    border-radius:16px;
+    padding:26px 20px;
+    text-align:center;
+  }
+  .service-card .icon{font-size:26px; margin-bottom:12px;}
+  .service-card h3{font-size:16px; color:var(--silver); margin-bottom:8px; font-weight:700;}
+  .service-card p{font-size:13.5px; color:var(--lavender); line-height:1.5;}
+
+  /* PROCESS */
+  .steps{display:flex; flex-direction:column; gap:0; border-left:2px solid var(--lavender); margin-left:14px;}
+  .step{position:relative; padding:0 0 34px 32px;}
+  .step::before{
+    content:'';
+    position:absolute; left:-9px; top:2px;
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--orange);
+    box-shadow:0 0 0 4px rgba(255,122,61,.2);
+  }
+  .step h4{font-size:17px; color:var(--silver); margin-bottom:4px; font-weight:700;}
+  .step p{font-size:14.5px; color:var(--lavender); line-height:1.5;}
+
+  /* PRICING */
+  .pricing-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:18px;
+  }
+  .price-card{
+    background:rgba(74,78,143,.15);
+    border:1px solid rgba(164,144,194,.3);
+    border-radius:16px;
+    padding:30px 24px;
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+  }
+  .price-card.featured{
+    border:1.5px solid var(--orange);
+    background:linear-gradient(160deg, rgba(255,122,61,.12), rgba(74,78,143,.2));
+    transform:scale(1.03);
+  }
+  .price-card h3{font-size:15px; text-transform:uppercase; letter-spacing:1.5px; color:var(--lavender); font-weight:700;}
+  .price-card .price{font-size:32px; font-weight:800; color:var(--silver);}
+  .price-card .price span{font-size:14px; font-weight:400; color:var(--lavender);}
+  .price-card ul{list-style:none; font-size:13.5px; color:var(--silver); opacity:.85; line-height:1.9;}
+  .price-card ul li::before{content:'✦ '; color:var(--orange);}
+
+  /* SOCIAL PROOF / WHY */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:14px;
+  }
+  .why-item{
+    background:rgba(164,144,194,.08);
+    border:1px solid rgba(164,144,194,.2);
+    border-radius:12px;
+    padding:18px;
+    font-size:14px;
+    color:var(--silver);
+  }
+  .why-item b{color:var(--orange);}
+
+  /* FINAL CTA */
+  .final-cta{
+    margin-top:100px;
+    text-align:center;
+    background:linear-gradient(160deg, rgba(74,78,143,.35), rgba(43,30,62,.6));
+    border:1px solid rgba(164,144,194,.35);
+    border-radius:24px;
+    padding:60px 40px;
+  }
+  .final-cta h2{font-size:36px;}
+  .final-cta .lede{margin:0 auto 30px;}
+  .contact-line{margin-top:28px; font-size:14px; color:var(--lavender);}
+  .contact-line a{color:var(--orange); text-decoration:none; font-weight:600;}
+
+  @media (max-width:720px){
+    h1{font-size:36px;}
+    .pain-grid, .service-grid, .pricing-grid, .why-grid{grid-template-columns:1fr;}
+    .price-card.featured{transform:none;}
+  }
+
+  /* CONTACT MODAL */
+  .modal-overlay{
+    display:none;
+    position:fixed; inset:0; z-index:50;
+    background:rgba(15,10,24,.75);
+    backdrop-filter:blur(4px);
+    align-items:center; justify-content:center;
+    padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    width:100%; max-width:460px;
+    background:linear-gradient(160deg, #382a52, var(--deep-purple));
+    border:1px solid rgba(164,144,194,.35);
+    border-radius:20px;
+    padding:36px 32px;
+    position:relative;
+    box-shadow:0 30px 80px rgba(0,0,0,.5);
+  }
+  .modal-close{
+    position:absolute; top:16px; right:18px;
+    background:none; border:none;
+    color:var(--lavender); font-size:20px;
+    cursor:pointer; line-height:1;
+  }
+  .modal-box h3{
+    font-size:24px; font-weight:800; color:var(--silver); margin-bottom:6px;
+  }
+  .modal-box .modal-sub{
+    font-size:14px; color:var(--lavender); margin-bottom:24px; line-height:1.5;
+  }
+  .form-group{margin-bottom:16px;}
+  .form-group label{
+    display:block; font-size:12px; letter-spacing:1px; text-transform:uppercase;
+    color:var(--lavender); margin-bottom:6px; font-weight:700;
+  }
+  .form-group input, .form-group textarea{
+    width:100%;
+    background:rgba(230,230,250,.06);
+    border:1px solid rgba(164,144,194,.4);
+    border-radius:10px;
+    padding:12px 14px;
+    color:var(--silver);
+    font-size:14px;
+    font-family:inherit;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder{color:rgba(230,230,250,.4);}
+  .form-group input:focus, .form-group textarea:focus{
+    outline:none; border-color:var(--orange);
+  }
+  .form-group textarea{resize:vertical; min-height:90px;}
+  .modal-submit{
+    width:100%;
+    background:linear-gradient(120deg, var(--orange), #ff9a5c);
+    color:var(--deep-purple);
+    font-weight:700;
+    font-size:15px;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+    margin-top:6px;
+  }
+  .modal-note{
+    font-size:12px; color:var(--lavender); opacity:.7; margin-top:14px; text-align:center;
+  }
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+
+  <!-- HERO -->
+  <section class="hero">
+    <span class="kicker">Paulo Jose · E-Commerce &amp; Digital Marketing</span>
+    <h1>Your Store Deserves More<br>Than Just Traffic.<br>It Deserves Growth.</h1>
+    <p class="sub">
+      Every day without a real strategy is revenue slipping through the cracks.
+      I help brands turn browsers into buyers with data-driven marketing,
+      conversion-focused design, and systems built to scale — not guesswork.
+    </p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://paulojoselabitigan.link/contact-form" target="_blank">Book Your Free Store Audit</a>
+      <a class="btn-secondary" href="https://paulojoselabitigan.link/" target="_blank">View Portfolio</a>
+    </div>
+  </section>
+
+  <!-- PROBLEM (AGITATE) -->
+  <section class="section">
+    <div class="eyebrow">The Cost of Standing Still</div>
+    <h2>You're Not Losing to Competitors. You're Losing to Inaction.</h2>
+    <p class="lede">Most stores don't fail because the product is bad — they stall because nobody is watching the numbers, optimizing the funnel, or turning one-time buyers into repeat customers.</p>
+    <div class="pain-grid">
+      <div class="pain-card"><span class="tag">Traffic</span><p>Visitors are landing on your site and leaving without ever seeing what makes your brand worth buying from.</p></div>
+      <div class="pain-card"><span class="tag">Cart Abandonment</span><p>Carts are getting filled and forgotten, with no automated system in place to bring shoppers back.</p></div>
+      <div class="pain-card"><span class="tag">Ad Spend</span><p>Budget is going toward campaigns that aren't targeted, tested, or tied to real ROI.</p></div>
+      <div class="pain-card"><span class="tag">Retention</span><p>First-time buyers aren't becoming loyal customers because there's no email or lifecycle strategy behind the scenes.</p></div>
+    </div>
+  </section>
+
+  <!-- SOLUTION / SERVICES -->
+  <section class="section">
+    <div class="eyebrow">The Solution</div>
+    <h2>A Complete Growth System, End to End</h2>
+    <p class="lede">From store setup to scaling campaigns, I bring the strategy, execution, and reporting together — so your business grows on purpose, not by accident.</p>
+    <div class="service-grid">
+      <div class="service-card"><div class="icon">🛍️</div><h3>Store Management</h3><p>Shopify, Amazon KDP, Etsy &amp; Gumroad — setup, redesign, product optimization &amp; maintenance.</p></div>
+      <div class="service-card"><div class="icon">📈</div><h3>Performance Marketing</h3><p>Meta, Google, TikTok &amp; Pinterest campaigns built around audience targeting and ROAS.</p></div>
+      <div class="service-card"><div class="icon">✉️</div><h3>Email Automation</h3><p>Welcome flows, abandoned cart recovery, post-purchase &amp; review request sequences.</p></div>
+      <div class="service-card"><div class="icon">🔍</div><h3>SEO &amp; Content</h3><p>Keyword research, technical SEO, product SEO &amp; blog strategy to grow organic traffic.</p></div>
+      <div class="service-card"><div class="icon">🎯</div><h3>Conversion Optimization</h3><p>Landing pages, checkout flow, A/B testing &amp; funnel improvements that turn clicks into sales.</p></div>
+      <div class="service-card"><div class="icon">📊</div><h3>Analytics &amp; Reporting</h3><p>GA4, Meta Pixel &amp; dashboard reporting so every decision is backed by real data.</p></div>
+    </div>
+  </section>
+
+  <!-- PROCESS -->
+  <section class="section">
+    <div class="eyebrow">How We Work Together</div>
+    <h2>A Clear Path From Audit to Scale</h2>
+    <div class="steps">
+      <div class="step"><h4>Phase 1 — Discovery</h4><p>Business goals, competitor research, and a full store + marketing audit.</p></div>
+      <div class="step"><h4>Phase 2 — Strategy</h4><p>Growth roadmap, channel selection, campaign &amp; SEO planning.</p></div>
+      <div class="step"><h4>Phase 3 — Implementation</h4><p>Website optimization, tracking setup, email automation &amp; campaign launch.</p></div>
+      <div class="step"><h4>Phase 4 — Optimization</h4><p>Weekly monitoring, testing, and scaling based on real performance data.</p></div>
+    </div>
+  </section>
+
+  <!-- PRICING -->
+  <section class="section">
+    <div class="eyebrow">Investment</div>
+    <h2>Pick the Plan That Matches Your Growth Stage</h2>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price">$600<span>/mo</span></div>
+        <ul>
+          <li>Store management</li>
+          <li>SEO foundation</li>
+          <li>Email marketing</li>
+          <li>Monthly report</li>
+        </ul>
+      </div>
+      <div class="price-card featured">
+        <h3>Growth</h3>
+        <div class="price">$1,000<span>/mo</span></div>
+        <ul>
+          <li>Everything in Starter</li>
+          <li>Meta &amp; Google Ads</li>
+          <li>Landing pages</li>
+          <li>Automation + weekly reports</li>
+        </ul>
+      </div>
+      <div class="price-card">
+        <h3>Premium</h3>
+        <div class="price">$2,000<span>+/mo</span></div>
+        <ul>
+          <li>Full store management</li>
+          <li>Unlimited campaigns</li>
+          <li>Advanced analytics</li>
+          <li>Dedicated account manager</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section class="section">
+    <div class="eyebrow">Why Work With Me</div>
+    <h2>Strategy Backed by Data. Execution Backed by Care.</h2>
+    <div class="why-grid">
+      <div class="why-item"><b>✓ Data-driven</b><br>Every campaign decision is tied to real performance numbers.</div>
+      <div class="why-item"><b>✓ Conversion-focused</b><br>Design and copy built to turn visitors into paying customers.</div>
+      <div class="why-item"><b>✓ Transparent</b><br>Clear communication and monthly reporting, always.</div>
+      <div class="why-item"><b>✓ Fast turnaround</b><br>Launch-ready systems without the agency-sized wait times.</div>
+      <div class="why-item"><b>✓ Scalable</b><br>Solutions that grow with your business, not against it.</div>
+      <div class="why-item"><b>✓ Long-term partner</b><br>Not a one-off project — a growth partner for the long run.</div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <div class="final-cta">
+    <h2>Ready to Scale Your Online Business?</h2>
+    <p class="lede">Let's turn your store into a profitable, scalable brand — with a strategy built around your goals, not a template.</p>
+    <div class="cta-row">
+      <a class="btn-primary" href="https://paulojoselabitigan.link/contact-form" target="_blank">Get Your Free Audit</a>
+      <a class="btn-secondary" href="https://www.linkedin.com/in/paulo-jose-labitigan" target="_blank">Connect on LinkedIn</a>
+    </div>
+    <p class="contact-line">Paulo Jose Labitigan · E-Commerce &amp; Digital Marketing Specialist<br>
+    <a href="mailto:elpauloloko22@gmail.com">elpauloloko22@gmail.com</a> · <a href="https://paulojoselabitigan.link/" target="_blank">paulojoselabitigan.link</a></p>
+  </div>
+
+</div>
+
+</body>
+</html>
